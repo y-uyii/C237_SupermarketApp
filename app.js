@@ -16,13 +16,23 @@ const storage = multer.diskStorage({
 });
 
 const upload = multer({ storage: storage });
-
+// [C237-025] Database connection to Azure MySQL Database
 const connection = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: 'RP738964$',
-    database: 'c237_supermarketdb'
-  });
+    host: 'c237-annie-mysql.mysql.database.azure.com',
+    user: 'c237_025',
+    password: 'c237025@2026!',
+    database: 'c237_025_supermarketdb_ca2team4',
+    ssl: {
+        rejectUnauthorized: false
+    }
+});
+
+//const connection = mysql.createConnection({
+  //  host: 'localhost',
+    //user: 'root',
+    //password: 'RP738964$',
+    //database: 'c237_supermarketdb'
+//});
 
 connection.connect((err) => {
     if (err) {
